@@ -1,0 +1,9 @@
+---
+# Example OCSF mapping snippet (partial)
+ocsf_map:
+  timestamp: event.time
+  host: source.host
+  user: actor.user
+  src_ip: network.src.ip
+  dst_ip: network.dst.ip
+  raw: event.original

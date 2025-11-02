@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Q-Insight Rich Benchmark Report</title>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<style>body{{font-family:system-ui,Segoe UI,Roboto,Arial;margin:20px}} table{{border-collapse:collapse}} td,th{{border:1px solid #ddd;padding:6px}}</style>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+</head><body>
+<h1>Q-Insight — Rich Benchmark Report</h1>
+<p>Generated: 2025-11-02T06:43:39.701793Z</p>
+<h2>Environment</h2>
+<pre>{
+  "generated": "2025-11-02T06:43:39.701793Z",
+  "python": "3.13.5",
+  "packages": {
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.7",
+    "plotly": null,
+    "scipy": "1.16.0"
+  },
+  "git_sha": null
+}</pre>
+<h2>Summary statistics (JSON)</h2>
+<a href="bench\stats_summary.json">Download stats JSON</a>
+<h2>Interactive plots</h2>
+<h3>Median lines (interactive)</h3>
+<iframe src="bench\plot_energy_interactive.html" style="width:100%;height:400px;border:0"></iframe>
+<h3>Median lines (interactive)</h3>
+<iframe src="bench\plot_time_interactive.html" style="width:100%;height:400px;border:0"></iframe>
+<h2>Static boxplots</h2>
+<img src="bench\plot_energy_box.png" style="max-width:100%" alt="energy boxplots"/>
+<img src="bench\plot_time_box.png" style="max-width:100%" alt="time boxplots"/>
+<h2>Raw data (interactive table)</h2>
+<p>Below is the raw CSV loaded dynamically — use the search box to filter rows.</p>
+<table id="rawtable" class="display" style="width:100%"></table>
+<script>
+fetch('bench/results_qubo_large.csv').then(r=>r.text()).then(txt=>{{
+    const rows = txt.trim().split('
+');
+    const hdr = rows.shift().split(',');
+    const data = rows.map(r=>r.split(','));
+    const thead = '<thead><tr>'+hdr.map(h=>`<th>${{h}}</th>`).join('')+'</tr></thead>';
+    const body = '<tbody>'+data.map(r=>'<tr>'+r.map(c=>`<td>${{c}}</td>`).join('')+'</tr>').join('')+'</tbody>';
+    document.getElementById('rawtable').innerHTML = thead+body;
+    $('#rawtable').DataTable({pageLength: 25});
+}});
+</script>
+<h2>Notes</h2>
+<ul>
+    <li>Outliers are detected using IQR per (n, solver) and listed in the stats JSON.</li>
+    <li>Pairwise statistical tests are included when <code>scipy</code> is installed; otherwise they're omitted.</li>
+    <li>For very large CSVs the interactive table may be slow — prefer loading the CSV externally.</li>
+</ul>
+</body></html>

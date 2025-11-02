@@ -1,0 +1,6 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+jupyter
+# removed quantum-inspired optional packages for a strictly classical footprint

@@ -1,0 +1,13 @@
+name: qiskit-qubo-workspace
+channels:
+  - defaults
+dependencies:
+  - python=3.8
+  - numpy
+  - pandas
+  - jupyter
+  - matplotlib
+  - scipy
+  - pip
+  - pip:
+    # removed quantum-inspired packages

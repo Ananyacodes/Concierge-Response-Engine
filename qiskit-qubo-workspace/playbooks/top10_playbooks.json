@@ -1,0 +1,15 @@
+{
+  "credential_bruteforce": {
+    "name": "Credential Brute-force Containment",
+    "steps": [
+      "enrich",
+      "block_ip_group",
+      "reset_affected_accounts",
+      "open_investigation_ticket"
+    ]
+  },
+  "data_exfil": {
+    "name": "Data Exfiltration Isolation",
+    "steps": ["enrich", "isolate_host", "capture_packets", "notify_stakeholders"]
+  }
+}

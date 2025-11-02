@@ -1,0 +1,29 @@
+---
+# Minimal security data catalog (example)
+events:
+  - name: auth_event
+    source: syslog/windows-event
+    owner: security-team@example.com
+    schema:
+      - {name: timestamp, type: datetime}
+      - {name: host, type: string}
+      - {name: user, type: string}
+      - {name: result, type: string}
+      - {name: raw, type: string}
+
+  - name: netflow
+    source: netflow-collector
+    owner: network-team@example.com
+    schema:
+      - {name: timestamp, type: datetime}
+      - {name: src_ip, type: ip}
+      - {name: dst_ip, type: ip}
+      - {name: bytes, type: integer}
+
+storage_policies:
+  hot:
+    path: data/hot/
+    retention_days: 30
+  cold:
+    s3_bucket: qinsight-cold
+    retention_years: 7
